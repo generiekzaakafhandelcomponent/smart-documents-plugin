@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.smartdocuments.plugin
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.authorization.AuthorizationContext.Companion.runWithoutAuthorization
 import com.ritense.document.domain.impl.request.NewDocumentRequest
 import com.ritense.plugin.domain.PluginConfiguration
@@ -39,9 +37,11 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.TestInstance
 import org.operaton.bpm.engine.RuntimeService
 import org.springframework.beans.factory.annotation.Autowired
-import org.springframework.boot.test.autoconfigure.web.reactive.AutoConfigureWebTestClient
+import org.springframework.boot.webtestclient.autoconfigure.AutoConfigureWebTestClient
 import org.springframework.http.HttpMethod
 import org.springframework.transaction.annotation.Transactional
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.node.ObjectNode
 import java.util.UUID
 
 @Transactional
@@ -171,11 +171,12 @@ class SmartDocumentsPluginIntegrationTest
 
             // then
             val resourceId =
-                runtimeService
-                    .createVariableInstanceQuery()
-                    .variableName("my-generated-document")
-                    .singleResult()
-                    .value as String
+                requireNotNull(
+                    runtimeService
+                        .createVariableInstanceQuery()
+                        .variableName("my-generated-document")
+                        .singleResult(),
+                ) { "singleResult returned null" }.value as String
             val metadata = temporaryResourceStorageService.getResourceMetadata(resourceId)
             val content =
                 temporaryResourceStorageService

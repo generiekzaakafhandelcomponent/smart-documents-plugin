@@ -45,7 +45,8 @@ dependencies {
     compileOnly("org.springframework.boot:spring-boot-starter-web")
     compileOnly("org.springframework.boot:spring-boot-starter-validation")
     compileOnly("org.springframework.security:spring-security-core")
-    compileOnly("com.fasterxml.jackson.dataformat:jackson-dataformat-xml")
+    // No longer provided by Valtimo core
+    implementation("tools.jackson.dataformat:jackson-dataformat-xml")
     compileOnly("org.apache.commons:commons-lang3")
     compileOnly("commons-io:commons-io:$commonsIoVersion")
 
@@ -70,8 +71,8 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-security")
     testImplementation("org.springframework.boot:spring-boot-starter-validation")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.boot:spring-boot-webtestclient")
     testImplementation("org.springframework.security:spring-security-test")
-    testImplementation("com.fasterxml.jackson.dataformat:jackson-dataformat-xml")
     testImplementation("org.apache.commons:commons-lang3")
     testImplementation("commons-io:commons-io:$commonsIoVersion")
     testImplementation("com.squareup.okhttp3:mockwebserver:$okhttpVersion")
