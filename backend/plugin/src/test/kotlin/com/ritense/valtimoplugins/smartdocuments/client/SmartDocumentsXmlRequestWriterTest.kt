@@ -16,13 +16,13 @@
 
 package com.ritense.valtimoplugins.smartdocuments.client
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.smartdocuments.domain.SmartDocumentsRequest
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.w3c.dom.Document
 import org.w3c.dom.Element
+import tools.jackson.databind.ObjectMapper
 import java.io.ByteArrayInputStream
 import javax.xml.XMLConstants
 import javax.xml.parsers.DocumentBuilderFactory

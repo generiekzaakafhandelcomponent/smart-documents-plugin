@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.smartdocuments
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.repository.PluginActionDefinitionRepository
 import com.ritense.plugin.repository.PluginDefinitionRepository
 import com.ritense.plugin.repository.PluginPropertyRepository
@@ -29,6 +28,7 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.HttpMethod
+import tools.jackson.databind.ObjectMapper
 
 class BaseSmartDocumentsIntegrationTest : BaseIntegrationTest() {
     @Autowired
