@@ -9,8 +9,8 @@
     "peerDependencies": {
         "@angular/common": "19.2.25",
         "@angular/core": "19.2.25",
-        "@valtimo/components": "13.57.0",
-        "@valtimo/plugin": "13.57.0",
+        "@valtimo/components": "13.58.0",
+        "@valtimo/plugin": "13.58.0",
         "rxjs": "7.8.2"
     },
     "dependencies": {
