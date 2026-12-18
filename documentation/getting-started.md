@@ -13,7 +13,7 @@ This repository contains the SmartDocuments plugin:
 # Backend: compiles, runs ktlint, and runs unit and integration tests (starts a PostgreSQL container)
 ./gradlew :backend:plugin:build
 
-# Frontend (Node 20, see frontend/.nvmrc)
+# Frontend (Node 22, see frontend/.nvmrc)
 cd frontend
 npm install
 npx ng build @valtimo-plugins/smartdocuments

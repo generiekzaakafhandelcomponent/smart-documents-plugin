@@ -16,9 +16,9 @@
 
 package com.ritense.valtimoplugins.smartdocuments.client
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.smartdocuments.domain.SmartDocumentsRequest
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 import java.io.StringWriter
 import javax.xml.XMLConstants
 import javax.xml.stream.XMLOutputFactory

@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.smartdocuments.client
 
-import com.fasterxml.jackson.core.JsonFactory
-import com.fasterxml.jackson.dataformat.xml.XmlMapper
 import com.ritense.resource.service.TemporaryResourceStorageService
 import com.ritense.valtimo.contract.annotation.SkipComponentScan
 import com.ritense.valtimo.contract.domain.ValtimoMediaType.APPLICATION_JSON_UTF8
@@ -33,12 +31,13 @@ import com.ritense.valtimoplugins.smartdocuments.io.UnicodeUnescapeInputStream
 import org.apache.commons.io.FilenameUtils
 import org.springframework.core.io.Resource
 import org.springframework.http.MediaType
-import org.springframework.http.converter.ResourceHttpMessageConverter
 import org.springframework.stereotype.Component
 import org.springframework.web.client.HttpClientErrorException
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.RestClient.RequestBodySpec
 import org.springframework.web.client.body
+import tools.jackson.core.json.JsonFactory
+import tools.jackson.dataformat.xml.XmlMapper
 import java.io.InputStream
 import java.nio.charset.StandardCharsets
 import java.util.Base64
@@ -166,8 +165,6 @@ class SmartDocumentsClient(
                     authentication.username,
                     authentication.password,
                 )
-            }.messageConverters {
-                it + ResourceHttpMessageConverter(true) // Enables streaming
             }.build()
 
     private fun parseSmartDocumentsResponse(
@@ -181,16 +178,16 @@ class SmartDocumentsClient(
 
         val jsonParser = JsonFactory().createParser(responseInputStream)
         while (jsonParser.nextToken() != null) {
-            val fieldName = jsonParser.currentName
+            val fieldName = jsonParser.currentName()
             if ("filename" == fieldName) {
-                fileName = jsonParser.nextTextValue()
-            } else if ("outputFormat" == fieldName && outputFormat.toString() == jsonParser.nextTextValue()) {
+                fileName = jsonParser.nextStringValue()
+            } else if ("outputFormat" == fieldName && outputFormat.toString() == jsonParser.nextStringValue()) {
                 correctOutputFormat = true
             } else if ("data" == fieldName) {
                 jsonParser.nextToken()
-                documentDataStart = jsonParser.currentLocation.byteOffset
+                documentDataStart = jsonParser.currentLocation().byteOffset
                 jsonParser.finishToken()
-                documentDataEnd = jsonParser.currentLocation.byteOffset - 1
+                documentDataEnd = jsonParser.currentLocation().byteOffset - 1
             }
 
             if (correctOutputFormat && fileName != null && documentDataStart != -1L) {
